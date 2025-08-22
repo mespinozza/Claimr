@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Claimr",
-    "slug": "Claimr",
+    "slug": "claimr-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,20 +10,68 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#4F46E5"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.claimr.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Claimr needs camera access to scan receipts and warranty documents",
+        "NSPhotoLibraryUsageDescription": "Claimr needs photo library access to select receipt images",
+        "NSMicrophoneUsageDescription": "Claimr may need microphone access for video capture"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#4F46E5"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.claimr.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WAKE_LOCK"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#4F46E5"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Claimr needs access to your photo library to select receipt images.",
+          "cameraPermission": "Claimr needs camera access to scan receipts and warranty documents."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Claimr needs camera access to scan receipts and warranty documents."
+        }
+      ],
+      [
+        "expo-document-picker"
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "placeholder-project-id"
+      }
     }
   }
 }
